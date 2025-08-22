@@ -2,4 +2,8 @@
 
 Prueba Técnica BackEnd
 
-Favor de leer los pasos a seguir en el archivo Instrucciones.md
+#### CH57
+
+* Jade Ullola
+* Agosto, 22, 2025
+* 10:00 hrs
