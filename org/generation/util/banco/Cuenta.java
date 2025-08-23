@@ -38,6 +38,9 @@ public abstract class Cuenta implements Imprimible{
 	public Cuenta(double saldo) {
 		this.saldo=saldo;
 	}//constructor
+	public Cuenta(double saldo2, String numeroCliente2, Date fechaApertura2, String nombreCliente2) {
+		//TODO Auto-generated constructor stub
+	}
 	//Los métodos abstract deben ser implementados en la clase que hereda
 	public abstract double retiro(double cantidad); 
 	public abstract double deposito(double cantidad);
