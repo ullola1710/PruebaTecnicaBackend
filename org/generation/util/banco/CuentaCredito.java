@@ -2,6 +2,8 @@ package org.generation.util.banco;
 
 import java.util.Date;
 
+import org.generation.util.Imprimible;
+
 /*
 a) `limite` que es el límite de crédito con el que se cuenta.
 
@@ -22,11 +24,11 @@ h) Método `deposito` donde se actualiza el saldo de la cuenta y finalmente debe
 i) Método toString que llame al método de la clase `Cuenta` de la siguiente manera:
 
 ```java
-	public String toString() {
-		return "Cuenta Crédito [" + super.toString() +
-				" Tasa=" + getTasa() + "%, Límite="
-				+ getLimite() + "]";
-	}//toString
+    public String toString() {
+        return "Cuenta Crédito [" + super.toString() +
+                " Tasa=" + getTasa() + "%, Límite="
+                + getLimite() + "]";
+    }//toString
 
 ```
 
@@ -39,57 +41,61 @@ Por hacer:
         3) deposito - cantidad depositada + saldo
 - toString
  */
-public class CuentaCredito extends Cuenta{
-    
+public class CuentaCredito extends Cuenta implements Imprimible{
+
     private double limite;
     private float tasa;
     private Date fechaCorte;
     private Date fechaLimitePago;
 
-    public CuentaCredito(double saldo, String numeroCliente, Date fechaApertura, 
-                    String nombreCliente, double limite, float tasa, Date fechaLimitePago, Date fechaCorte){
-		super(saldo, numeroCliente, fechaApertura, nombreCliente);
-		this.limite = limite; 
-        this.tasa = tasa; 
+    public CuentaCredito(double saldo, String numeroCliente, Date fechaApertura,
+            String nombreCliente, double limite, float tasa, Date fechaLimitePago, Date fechaCorte) {
+        super(saldo, numeroCliente, fechaApertura, nombreCliente);
+        this.limite = limite;
+        this.tasa = tasa;
         this.fechaCorte = fechaCorte;
         this.fechaLimitePago = fechaLimitePago;
-	} // Constructor
+    } // Constructor
 
-    public double getLimite(){
-        return limite; 
+    // public CuentaCredito(int i, String string, Date time, Date time2, float f, double d, String string2) {
+    //     //TODO Auto-generated constructor stub
+    // }
+
+    public double getLimite() {
+        return limite;
     } // getLimite
 
-    public void setLimite(double limite){
-        this.limite = limite; 
+    public void setLimite(double limite) {
+        this.limite = limite;
     } // setLimite
 
-    public float getTasa(){
-        return tasa; 
+    public float getTasa() {
+        return tasa;
     } // getTasa
 
-    public void setTasa(float tasa){
-        this.tasa = tasa; 
+    public void setTasa(float tasa) {
+        this.tasa = tasa;
     } // setTasa
 
-    public Date getFechaCorte(){
+    public Date getFechaCorte() {
         return fechaCorte;
     } // getFechaCorte
 
-    public void setFechaCorte(Date fechaCorte){
+    public void setFechaCorte(Date fechaCorte) {
         this.fechaCorte = fechaCorte;
     } // setFechaCorte
 
-    public Date getFechaLimitePago(){
+    public Date getFechaLimitePago() {
         return fechaLimitePago;
     } // getFechaLimitePago
 
-    public void setFechaLimitePago(Date fechaLimitePago){
+    public void setFechaLimitePago(Date fechaLimitePago) {
         this.fechaLimitePago = fechaLimitePago;
     } // setFechaLimitePago
 
-    public double getSaldo(){
-        saldo -=3;
-        return saldo; 
+    public double getSaldo() {
+        saldo -= 3;
+        return saldo;
     } // getSaldo-3
 
     public double retiro(double cantidad){
@@ -105,13 +111,13 @@ public class CuentaCredito extends Cuenta{
         } //if(limite - saldo >= cantidad)
         else{
             saldo += 5; 
-            System.out.println("Se cobrará una comisión del 5%")
+            System.out.println("Se cobra una comisión del 5%");
         } // else
 
         return saldo;
     }
 
-    public double desposito(double cantidad){
+    public double deposito(double cantidad){
         if(cantidad > 0){
             saldo -= cantidad;
             if(saldo < 0) {
@@ -119,17 +125,21 @@ public class CuentaCredito extends Cuenta{
             }
         } // if(cantidad > 0)
         else{
-            System.out.println("Operación no realizada")
+            System.out.println("Operación no realizada");
         }
         return saldo;
     }
 
     public String toString() {
-		return "Cuenta Crédito [" + super.toString() +
-				" Tasa=" + getTasa() + "%, Límite="
-				+ getLimite() + "]";
-	}//toString
+        return "Cuenta Crédito [" + super.toString() +
+                " Tasa=" + getTasa() + "%, Límite="
+                + getLimite() + "]";
+    }// toString
 
+    // @Override
+    // public void imprimir() {
+    //     System.out.println(this.toString());
+    // }
 
 
 } // class CuentaCredito
