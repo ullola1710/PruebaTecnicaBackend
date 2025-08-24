@@ -6,24 +6,48 @@ import org.generation.util.ReciboSaldo;
 import org.generation.util.banco.Cuenta;
 import org.generation.util.banco.CuentaCredito;
 import org.generation.util.banco.CuentaDebito;
+import org.generation.util.extras.TarjetaRegalo;
 
 public class SimulaBanco {
-	public static void main(String[] args) {
-		Calendar calendar = Calendar.getInstance();
-		calendar.set(2025, Calendar.MAY, 1);
-		Calendar calendarCorte = Calendar.getInstance();
-		calendar.set(2025, Calendar.MAY, 31);
-		HashMap<Integer, Cuenta> cuentas = new HashMap<>();
-		cuentas.put(1001, new CuentaDebito(2000, "D8001", calendar.getTime(), 1000, "Juan Pérez"));
-		cuentas.put(1002, new CuentaCredito(0, "C7001", calendarCorte.getTime(), calendar.getTime(), 0.35f, 3000.00, "María Díaz"));
-		cuentas.put(1001, new CuentaDebito(1500, "D8002", calendar.getTime(), 1000, "Jorge Martínez"));
-		cuentas.put(1002, new CuentaCredito(0, "C7002", calendarCorte.getTime(),	calendar.getTime(), 0.35f, 4500.00, "Mónica Hernández"));
-		
-		System.out.println(cuentas.get(1001));
-		System.out.println(cuentas.get(1002));
-		
-	    ReciboSaldo.Imprimir(cuentas.get(1001));
-	    ReciboSaldo.Imprimir(cuentas.get(1002));
-		
-	}//main
-}//class Banco
+    public static void main(String[] args) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2025, Calendar.MAY, 1);
+        Calendar calendarCorte = Calendar.getInstance();
+        calendar.set(2025, Calendar.MAY, 31);
+        // Fecha limite para CuentaCredito
+        Calendar fechaLimite = Calendar.getInstance();
+        fechaLimite.set(2025, Calendar.JUNE, 15);
+        HashMap<Integer, Cuenta> cuentas = new HashMap<>();
+        // cuentas.put(1001, new CuentaDebito(2000, "D8001", calendar.getTime(), 1000,
+        // "Juan Pérez"));
+        // cuentas.put(1002, new CuentaCredito(0, "C7001", calendarCorte.getTime(),
+        // calendar.getTime(), 0.35f, 3000.00,
+        // "María Díaz"));
+        // cuentas.put(1001, new CuentaDebito(1500, "D8002", calendar.getTime(), 1000,
+        // "Jorge Martínez"));
+        // cuentas.put(1002, new CuentaCredito(0, "C7002", calendarCorte.getTime(),
+        // calendar.getTime(), 0.35f, 4500.00,
+        // "Mónica Hernández"));
+
+        cuentas.put(1001, new CuentaDebito(2000, "D8001", calendar.getTime(), "Juan Pérez", 1000));
+        cuentas.put(1002, new CuentaCredito(0, "C7001", calendar.getTime(), "María Díaz", 3000.00, 0.35f, fechaLimite.getTime(), calendarCorte.getTime()));
+        cuentas.put(1003, new CuentaDebito(1500, "D8002", calendar.getTime(), "Jorge Martínez", 1000));
+        cuentas.put(1004, new CuentaCredito(0, "C7002", calendar.getTime(), "Mónica Hernández", 4500.00, 0.35f, fechaLimite.getTime(), calendarCorte.getTime()));
+
+		// Regalo
+		TarjetaRegalo regalo = new TarjetaRegalo(1003, 500, "Luisa");
+
+        System.out.println(cuentas.get(1001));
+        System.out.println(cuentas.get(1002));
+        System.out.println(cuentas.get(1003));
+        System.out.println(cuentas.get(1004));
+
+        ReciboSaldo.Imprimir(cuentas.get(1001));
+        ReciboSaldo.Imprimir(cuentas.get(1002));
+        ReciboSaldo.Imprimir(cuentas.get(1003));
+        ReciboSaldo.Imprimir(cuentas.get(1004));
+
+		ReciboSaldo.Imprimir(regalo);
+
+    }// main
+}// class Banco
